@@ -1,0 +1,40 @@
+{
+  "id": "batch_6b0f1b55960081908afbd178ce82b442",
+  "completion_window": "24h",
+  "created_at": 1796152149,
+  "endpoint": "/v1/responses",
+  "input_file_id": "file-P8Qh3M5daEgP7ZbBsD7C4B",
+  "object": "batch",
+  "status": "completed",
+  "cancelled_at": null,
+  "cancelling_at": null,
+  "completed_at": 1796152736,
+  "error_file_id": null,
+  "errors": null,
+  "expired_at": null,
+  "expires_at": 1796238549,
+  "failed_at": null,
+  "finalizing_at": 1796152570,
+  "in_progress_at": 1796152213,
+  "metadata": {
+    "request_sha256": "79aaef870b0b16712607af274bc92029a1b6d2a5b8c0fcd798cb9197a0d68465"
+  },
+  "model": "gpt-5.6-luna",
+  "output_file_id": "file-RWAUWFFofbz6kBuyigXMTW",
+  "request_counts": {
+    "completed": 4117,
+    "failed": 0,
+    "total": 4117
+  },
+  "usage": {
+    "input_tokens": 3032169,
+    "input_tokens_details": {
+      "cached_tokens": 0
+    },
+    "output_tokens": 728011,
+    "output_tokens_details": {
+      "reasoning_tokens": 426832
+    },
+    "total_tokens": 3760180
+  }
+}
