@@ -1,0 +1,6 @@
+focal_year,focal_cases,cases_with_prior_recruitment,percent_with_prior_recruitment,prior_found_in_same_series,prior_found_only_in_other_series,percent_of_prior_cases_missed
+2022,164,97,59.1,72,25,25.8
+2023,203,124,61.1,89,35,28.2
+2024,232,149,64.2,109,40,26.8
+2025,102,68,66.7,50,18,26.5
+All years,701,438,62.5,320,118,26.9
