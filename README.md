@@ -12,6 +12,27 @@ Stage 01 draws on 84 monthly files covering January 2019 through December 2025. 
 
 After source review, 359 of 636 cases (56.4%) had earlier recruitment in at least one occupational series. A search limited to the focal-year series found 303 of the 636 cases (47.6%). In the remaining 56 repeat cases, every earlier posting for that responsibility appeared in another series. The restricted search therefore missed **56 of 359 repeat cases (15.6%)**. Adding the seven series used by Wirtschafter (2026) recovered 38 of those 56 cases. [Wirtschafter’s report](https://www.brookings.edu/articles/assessing-the-state-of-ai-adoption-across-the-federal-government/)
 
+## Running the notebooks
+
+Download or clone the repository and keep the numbered folders together. In **each notebook you run**, find `ROOT_DIR` near the top and replace the example path with the absolute path to your repository folder. It is the folder containing `01_USAJOBS_Raw_Data_Construct/` through `06_Announcement_Review_and_Results/`.
+
+```python
+ROOT_DIR = Path("/path/to/federal-ai-recruitment-history")
+```
+
+If you use Google Colab with Google Drive, mount Drive first. You can keep the path already in the notebooks if the repository is directly under `MyDrive` with the same folder name.
+
+**To check the human ratings**, open the [human-rating notebook](06_Announcement_Review_and_Results/Code/06_Human_Rating_Agreement.ipynb), set `ROOT_DIR`, and run all cells. It reads the two Excel workbooks in Stage 06’s `Input/` folder and writes `AI_Duties_Human_Agreement.xlsx` to `Output/`. This check runs independently with `pandas` and `openpyxl`. After excluding the worked example (S001), the expected matches are 47 of 59 for development and 54 of 59 each for evaluation and governance.
+
+**To reproduce the before-review counts**, run [Stage 04](04_Prior_Recruitment_Analysis/Code/04_Prior_Recruitment_Analysis.ipynb) followed by [Stage 05](05_Occupational_Series_Comparison/Code/05_Occupational_Series_Comparison.ipynb), using `pandas` and `pyarrow`. Both use the case data already included in Stage 03’s `Output/` folder. The pooled result is 438 cases with earlier recruitment, of which 118 were found only in other series. The [after-review estimates](06_Announcement_Review_and_Results/Output/USAJOBS_Audit_Adjusted_Panels.csv) are provided separately.
+
+**To rebuild from the raw announcements**, follow Stages 01–06 in order. A fresh checkout needs the following setup and inputs:
+
+- **Stage 01:** Create `Input/` and `Output/` inside `01_USAJOBS_Raw_Data_Construct/` before running the download cells. The notebook uses `pandas`, `pyarrow`, `huggingface_hub`, and `tqdm`.
+- **Stage 02:** The live classification cells use the `openai` package and the Colab secret `OPENAI_API_KEY`. Wait for each batch to finish before running the cells that process its results.
+- **Stages 03 and 06:** Two required review inputs are absent from the current public repository. Stage 03 reads `03_Agency_Responsibility_Cases/Input/USAJOBS_Missing_Occupational_Series_Lookup.csv`. Stage 06 reads `06_Announcement_Review_and_Results/Input/USAJOBS_Cross_Series_Duty_Audit.parquet`. A full rebuild requires these files at those paths.
+- **Stage 06:** The AI evaluation robustness cell in the [main results notebook](06_Announcement_Review_and_Results/Code/06_Announcement_Review_and_Results.ipynb) has a separate fallback path. Change its `drive_root = Path(...)` line to `drive_root = ROOT_DIR` so it uses your configured location.
+
 ## Analysis stages
 
 | Stage | Purpose |
