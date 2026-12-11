@@ -1,33 +1,33 @@
-# Federal AI Recruitment History
+# How often do searches within the same job category miss earlier AI-related job postings?
 
-This project examines repeated recruitment for AI development, evaluation, and governance in U.S. federal job announcements on USAJOBS.
+This repository contains the analysis of U.S. federal agencies’ USAJOBS postings for AI development, evaluation, and governance. It follows the same responsibility within an agency even when the agency advertised it under a different job category (occupational series).
 
-## Research questions
+## Study design
 
-1. When a hiring agency or bureau advertises one of these responsibilities, how often did it advertise the same responsibility in the preceding two calendar years?
-2. How often does a search limited to the occupational series that the agency used for that responsibility in the focal year miss an earlier announcement?
+One case is one agency advertising one AI responsibility in a calendar year. For each case from 2022 through 2025, the analysis searches the two preceding calendar years. It first searches all occupational series, then checks whether any earlier match appeared in a series the agency used for that responsibility in the focal year. For a 2025 case, for example, both searches cover 2023 and 2024.
 
-The source period is January 2019 through December 2025. The main analysis covers focal years 2022 through 2025. Each focal year has its own two-year lookback. For example, the 2023 analysis searches announcements from 2021 and 2022.
+Stage 01 draws on 84 monthly files covering January 2019 through December 2025. [USAJOBS source archive, pinned revision](https://huggingface.co/datasets/abigailhaddad/usajobs-scraping/tree/f12796ba036d6a44573330fbc8d2057203370ef3)
 
-## Stages
+## Findings
 
-| Stage folder | Purpose |
+After source review, 359 of 636 cases (56.4%) had earlier recruitment in at least one occupational series. A search limited to the focal-year series found 303 of the 636 cases (47.6%). In the remaining 56 repeat cases, every earlier posting for that responsibility appeared in another series. The restricted search therefore missed **56 of 359 repeat cases (15.6%)**. Adding the seven series used by Wirtschafter (2026) recovered 38 of those 56 cases. [Wirtschafter’s report](https://www.brookings.edu/articles/assessing-the-state-of-ai-adoption-across-the-federal-government/)
+
+## Analysis stages
+
+| Stage | Purpose |
 | --- | --- |
-| [01_USAJOBS_Raw_Data_Construct](01_USAJOBS_Raw_Data_Construct/) | Assemble the 2019–2025 USAJOBS announcements across all occupational series. Retain the announcement identifiers, hiring units, opening dates, occupational series, and duty text. |
-| [02_AI_Responsibility_Classification](02_AI_Responsibility_Classification/) | Screen the advertised duties and identify which of three responsibilities each announcement assigns (AI development, evaluation, or governance). An announcement may qualify for more than one. |
-| [03_Agency_Responsibility_Cases](03_Agency_Responsibility_Cases/) | Build one record per hiring agency or bureau, responsibility, and calendar year. Retain every associated occupational series and supporting announcement identifier. |
-| [04_Prior_Recruitment_Analysis](04_Prior_Recruitment_Analysis/) | For each focal case, search all occupational series for an earlier announcement from the same hiring unit with the same responsibility in the preceding two calendar years. |
-| [05_Occupational_Series_Comparison](05_Occupational_Series_Comparison/) | Repeat that search using only the series the hiring unit used for that responsibility in the focal year. Count the cases where searching all series recovers an earlier match that the restricted search missed. |
-| [06_Announcement_Review_and_Results](06_Announcement_Review_and_Results/) | Review the paired announcements against their source text, document decisions about ambiguous duties, and produce the final tables. |
+| [01 · USAJOBS Raw Data Construct](01_USAJOBS_Raw_Data_Construct/) | Assemble the monthly USAJOBS announcements. |
+| [02 · AI Responsibility Classification](02_AI_Responsibility_Classification/) | Screen the advertised duties and classify development, evaluation, and governance. |
+| [03 · Agency Responsibility Cases](03_Agency_Responsibility_Cases/) | Group postings by agency, responsibility, and year, retaining the job series and announcement identifiers. |
+| [04 · Prior Recruitment Analysis](04_Prior_Recruitment_Analysis/) | Find earlier postings for the same responsibility across all occupational series. |
+| [05 · Occupational Series Comparison](05_Occupational_Series_Comparison/) | Identify repeat cases that a search of the focal-year series would miss. |
+| [06 · Announcement Review and Results](06_Announcement_Review_and_Results/) | Review the advertised duties, recalculate the estimates, and run the sensitivity checks. |
 
-## Working folders
+Each stage uses `Code/` for notebooks, `Input/` for source or review materials, and `Output/` for generated files.
 
-Each stage has the same three subfolders.
+## Results and audit files
 
-| Folder | Contents |
-| --- | --- |
-| `Code/` | Notebooks or scripts for the stage. |
-| `Input/` | Source files or reference materials used by the stage. |
-| `Output/` | Datasets, review records, or tables generated by the stage. |
-
-Each empty subfolder contains a `.gitkeep` placeholder so the folder can be included in Git.
+- [Source-reviewed recruitment estimates](06_Announcement_Review_and_Results/Output/USAJOBS_Audit_Adjusted_Panels.csv) — annual and pooled counts for the all-series and focal-year-series searches.
+- [Case-level audit](06_Announcement_Review_and_Results/Output/USAJOBS_Cross_Series_Case_Audit.csv) — agency, responsibility, year, and match status before and after review.
+- [Posting-level audit](06_Announcement_Review_and_Results/Output/USAJOBS_Cross_Series_Posting_Audit.csv) — announcement identifiers, review decisions, reasons, and supporting duty passages.
+- [Human-rating comparison notebook](06_Announcement_Review_and_Results/Code/06_Human_Rating_Agreement.ipynb) — compares the reviewer’s and model’s ratings for each duty text and responsibility.
